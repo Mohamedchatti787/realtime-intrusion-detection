@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v23.3.5
+    container_name: ids-redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=1G
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://localhost:9093
+    ports:
+      - "9093:9092"    # host 9093 -> container 9092 (avoids clashing with your existing kafka-1 on 9092)
+      - "9645:9644"    # admin API, remapped to avoid any clash too
+
+  postgres:
+    image: postgres:16
+    container_name: ids-postgres
+    environment:
+      POSTGRES_USER: ids_user
+      POSTGRES_PASSWORD: ids_password
+      POSTGRES_DB: ids_db
+    ports:
+      - "5433:5432"    # host 5433 -> container 5432 (avoids clashing with your existing postgres-1 on 5432)
+    volumes:
+      - ids_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ids_pgdata:
