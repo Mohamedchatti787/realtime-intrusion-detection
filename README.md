@@ -143,14 +143,3 @@ in this subset and underperform accordingly — full-dataset training
 (2.8M rows) would give these classes enough signal to learn from, and 
 is a documented next step.*
 
-## Suggested next steps once the base version works
-
-- Add a second consumer group doing simple anomaly detection (e.g.
-  connection rate per source IP) alongside the supervised classifier,
-  so the system also catches attack patterns not in the training labels
-- Add alerting: a Slack/email webhook fired when attack rate crosses a
-  threshold in a rolling window
-- Swap the offline-trained model for online/incremental learning
-  (River library) so the model itself adapts as traffic patterns shift
-- Deploy the whole stack to a small cloud VM so the dashboard has a
-  public URL instead of only running on localhost
